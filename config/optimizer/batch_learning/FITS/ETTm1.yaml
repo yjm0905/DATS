@@ -1,0 +1,5 @@
+opt_m_base:
+  train:
+    amsgrad: true
+    lr: 0.002241534292819075
+    opt: adamw

@@ -1,0 +1,13 @@
+num_prototypes: 50       
+prototype_dim: 32          
+ema_beta: 0.9             
+proto_loss_lambda: 0.8      
+buffer_capacity: 300     
+wisdom_batch_size: 16      
+beta : 0.3 
+timeenc : 2
+online_learning: full
+use_amp: false
+patience: 3
+train_epochs: 10
+

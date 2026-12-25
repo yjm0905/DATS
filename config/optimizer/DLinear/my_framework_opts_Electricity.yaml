@@ -1,0 +1,43 @@
+# --- Optimizer parameters of the M_base (base model) ---
+# It will be loaded into args.opt_m_base in main.py
+opt_m_base:
+  test:
+    batch:
+      amsgrad: true
+      lr: 0.0001
+      opt: adamw
+    online:
+      amsgrad: true
+      lr: 0.0001
+      opt: adam
+  train:
+    amsgrad: true
+    lr: 0.001
+    opt: adam
+# --- Optimizer Parameters of FutureStream ---
+# In main.py, it is necessary to load into args.opt_future
+opt_future:
+  train:
+    opt: AdamW
+    lr: 0.0001
+    weight_decay: 0.0
+  test:
+    online: # For Future_Update
+      opt: AdamW
+      lr: 0.0001
+
+# --- Optimization parameters of GatingNet ---
+# In main.py, it is necessary to load into args.opt_gating
+opt_gating:
+  test:
+    online: # For Present_Update
+      opt: AdamW
+      lr: 0.001 # GatingNet can quickly adapt with a slightly larger learning rate.
+
+# --- Optimizer Parameters of Prototype Library P ---
+# In main.py, it is necessary to load into args.opt_proto
+opt_proto:
+  test:
+    batch: # For Wisdom_Replay (ER)
+      opt: AdamW
+      lr: 0.001 # The learning rate of the prototype library can be set to be slightly larger.

@@ -1,0 +1,37 @@
+model: FutureStream
+
+# ----------------------------------------------------
+# Unique hyperparameters of the FutureStream model
+# ----------------------------------------------------
+
+# The number of hidden layers/channels of GRU and 1D Conv
+hidden_dim:
+  Electricity: 128
+  ETTh2: 32
+  ETTm1: 32
+  Traffic: 128
+  Exchange: 32
+  Weather: 64
+  # ... Default values for other datasets
+  default: 64
+
+# The future concept dimensions output by Meta-Forecaster
+future_concept_dim:
+  Electricity: 64
+  ETTh2: 16
+  ETTm1: 16
+  Traffic: 64
+  Exchange: 16
+  Weather: 32
+  default: 32
+
+# The final dimension of the context vector output by Context_Gen
+# This dimension will be integrated with the input of M_base.
+context_dim:
+  Electricity: 32
+  ETTh2: 8
+  ETTm1: 8
+  Traffic: 32
+  Exchange: 8
+  Weather: 16
+  default: 16
